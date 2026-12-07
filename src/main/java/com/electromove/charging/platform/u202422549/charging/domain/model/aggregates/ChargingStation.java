@@ -70,10 +70,22 @@ public class ChargingStation extends AbstractDomainAggregateRoot<ChargingStation
         return getStationStatus() == StationStatus.AVAILABLE;
     }
 
+    /**
+     * Checks if the requested energy uses the same unit as the station.
+     *
+     * @param requestedEnergy the requested energy
+     * @return true if the units match
+     */
     public boolean acceptsUnitOf(Energy requestedEnergy) {
         return availableEnergy.hasSameUnitAs(requestedEnergy);
     }
 
+    /**
+     * Checks if the available energy covers the requested energy.
+     *
+     * @param requestedEnergy the requested energy
+     * @return true if the available energy is enough
+     */
     public boolean hasEnoughEnergyFor(Energy requestedEnergy) {
         return availableEnergy.covers(requestedEnergy);
     }
