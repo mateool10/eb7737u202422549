@@ -8,7 +8,7 @@ Built with Java 27, Spring Boot 4.2.0, Spring Data JPA and MySQL.
 - Author: Jorge Mateo León Naupari
 - Student code: u202422549
 - GitHub user: mateool10
-- Repository: https://github.com/mateool10/eb7773u202422549
+- Repository: https://github.com/mateool10/eb7737u202422549
 
 ## Database
 - Schema: electromove_charging_os (created automatically)
