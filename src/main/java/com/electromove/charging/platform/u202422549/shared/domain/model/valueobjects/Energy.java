@@ -4,9 +4,7 @@ import java.math.BigDecimal;
 import java.util.Objects;
 
 /**
- * Energy value object (amount + unit)
- * - cannot be negative
- * - max 2 decimal places, must fit in DECIMAL(15,2)
+ * Energy value object with a non negative amount of at most two decimals and its unit.
  *
  * @author Jorge Mateo León Naupari
  */
@@ -22,7 +20,6 @@ public record Energy(BigDecimal amount, EnergyUnit unit) {
         if (amount.signum() < 0) {
             throw new IllegalArgumentException("Energy amount must not be negative");
         }
-        // no rounding: values with more decimal places are rejected
         var normalized = amount.stripTrailingZeros();
         if (normalized.scale() > MAX_SCALE) {
             throw new IllegalArgumentException("Energy amount must have at most two decimals");
@@ -32,6 +29,12 @@ public record Energy(BigDecimal amount, EnergyUnit unit) {
         }
     }
 
+    /**
+     * Subtracts another energy with the same unit.
+     *
+     * @param other the energy to subtract
+     * @return a new {@link Energy} with the remaining amount
+     */
     public Energy subtract(Energy other) {
         if (other == null || !hasSameUnitAs(other))
             throw new IllegalArgumentException("Energy units must match to subtract");
@@ -43,20 +46,35 @@ public record Energy(BigDecimal amount, EnergyUnit unit) {
         return new Energy(result, unit);
     }
 
+    /**
+     * Checks if another energy has the same unit.
+     *
+     * @param other the energy to compare
+     * @return true if both energies have the same unit
+     */
     public boolean hasSameUnitAs(Energy other) {
         return other != null && unit == other.unit();
     }
 
-    // true if it is enough to cover the requested amount
+    /**
+     * Checks if this energy is enough to cover another energy with the same unit.
+     *
+     * @param other the requested energy
+     * @return true if the units match and this amount is greater than or equal to the other amount
+     */
     public boolean covers(Energy other) {
         return hasSameUnitAs(other) && amount.compareTo(other.amount()) >= 0;
     }
 
+    /**
+     * Checks if the amount is greater than zero.
+     *
+     * @return true if the amount is positive
+     */
     public boolean isPositive() {
         return amount.signum() > 0;
     }
 
-    // compareTo so that 10.0 and 10.00 are considered equal
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
