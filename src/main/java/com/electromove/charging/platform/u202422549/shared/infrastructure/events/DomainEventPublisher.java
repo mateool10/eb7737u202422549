@@ -7,7 +7,8 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
 /**
- * Publishes the aggregate domain events and then clears them
+ * Publishes the domain events of an aggregate and then clears them.
+ *
  * @author Jorge Mateo León Naupari
  */
 @Component
@@ -24,6 +25,6 @@ public class DomainEventPublisher {
         if (aggregate == null) return;
 
         aggregate.domainEvents().forEach(applicationEventPublisher::publishEvent);
-        aggregate.clearDomainEvents(); // otherwise they would be published twice
+        aggregate.clearDomainEvents();
     }
 }

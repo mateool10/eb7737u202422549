@@ -2,6 +2,11 @@ package com.electromove.charging.platform.u202422549.shared.application.result;
 
 import org.jspecify.annotations.NullMarked;
 
+/**
+ * Application error with a code, a message and optional details.
+ *
+ * @author Jorge Mateo León Naupari
+ */
 @NullMarked
 public record ApplicationError(String code, String message, String details) {
 
@@ -9,7 +14,6 @@ public record ApplicationError(String code, String message, String details) {
         this(code, message, null);
     }
 
-    // invalid data
     public static ApplicationError validationError(String fieldOrConcept, String reason) {
         return new ApplicationError("VALIDATION_ERROR", "Validation failed: %s".formatted(fieldOrConcept), reason);
     }
@@ -37,7 +41,6 @@ public record ApplicationError(String code, String message, String details) {
         return new ApplicationError("%s_CONFLICT".formatted(resource.toUpperCase()), "Conflict with %s".formatted(resource), reason);
     }
 
-    // fallback for unexpected errors
     public static ApplicationError unexpected(String context, String reason) {
         return new ApplicationError(
                 "UNEXPECTED_ERROR",
