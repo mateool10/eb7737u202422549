@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>com.electromove.charging.platform</groupId>
-    <artifactId>eb7773u202422549</artifactId>
+    <artifactId>eb7737u202422549</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>eb7773u202422549</name>
-    <description>eb7773u202422549</description>
+    <name>eb7737u202422549</name>
+    <description>eb7737u202422549</description>
     <url/>
     <licenses>
         <license/>
@@ -27,7 +27,7 @@
         <url/>
     </scm>
     <properties>
-        <java.version>26</java.version>
+        <java.version>27</java.version>
     </properties>
     <dependencies>
         <dependency>
@@ -62,7 +62,7 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>3.0.0</version>
+            <version>3.2.0</version>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
