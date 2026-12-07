@@ -12,5 +12,11 @@ import java.util.List;
  */
 public interface ChargingStationQueryService {
 
+    /**
+     * Handles the query to get all the charging stations.
+     *
+     * @param query the {@link GetAllChargingStationsQuery} query
+     * @return the list of charging stations
+     */
     List<ChargingStation> handle(GetAllChargingStationsQuery query);
 }
