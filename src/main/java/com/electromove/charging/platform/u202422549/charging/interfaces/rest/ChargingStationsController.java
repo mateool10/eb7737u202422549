@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
+import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -45,7 +46,9 @@ public class ChargingStationsController {
             description = "Returns all the charging stations with their available energy, active session and calculated status.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Charging stations found",
-                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = ChargingStationResource.class))))
+                    content = @Content(array = @ArraySchema(schema = @Schema(implementation = ChargingStationResource.class)))),
+            @ApiResponse(responseCode = "500", description = "Unexpected error",
+                    content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     })
     public ResponseEntity<List<ChargingStationResource>> getAllChargingStations() {
         var chargingStations = chargingStationQueryService.handle(new GetAllChargingStationsQuery());
