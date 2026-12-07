@@ -5,23 +5,37 @@ import com.electromove.charging.platform.u202422549.shared.application.result.Re
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Component;
 
 import java.util.function.Function;
 
 /**
- * Converts a {@link Result} into a {@link ResponseEntity}: the resource on success,
- * or a {@link ProblemDetail} with the HTTP status that matches the error code on failure.
+ * Assembler that converts a {@link Result} into a {@link ResponseEntity} with the resource or the translated error.
  *
  * @author Jorge Mateo León Naupari
  */
-public final class ResponseEntityAssembler {
+@Component
+public class ResponseEntityAssembler {
 
-    private ResponseEntityAssembler() {
+    private final ProblemDetailFromApplicationErrorAssembler problemDetailAssembler;
+
+    public ResponseEntityAssembler(ProblemDetailFromApplicationErrorAssembler problemDetailAssembler) {
+        this.problemDetailAssembler = problemDetailAssembler;
     }
 
-    public static <T, R> ResponseEntity<?> toResponseEntityFromResult(Result<T, ApplicationError> result,
-                                                                      Function<T, R> toResource,
-                                                                      HttpStatus successStatus) {
+    /**
+     * Converts a result into a response entity.
+     *
+     * @param result        the {@link Result} of the operation
+     * @param toResource    the function that converts the success value into a resource
+     * @param successStatus the {@link HttpStatus} used when the result is a success
+     * @param <T>           the type of the success value
+     * @param <R>           the type of the resource
+     * @return the {@link ResponseEntity} with the resource, or with a {@link ProblemDetail} when the result is a failure
+     */
+    public <T, R> ResponseEntity<?> toResponseEntityFromResult(Result<T, ApplicationError> result,
+                                                               Function<T, R> toResource,
+                                                               HttpStatus successStatus) {
         return switch (result) {
             case Result.Success<T, ApplicationError> success ->
                     ResponseEntity.status(successStatus).body(toResource.apply(success.value()));
@@ -29,20 +43,14 @@ public final class ResponseEntityAssembler {
         };
     }
 
-    public static ResponseEntity<ProblemDetail> toErrorResponse(ApplicationError error) {
-        var status = toHttpStatus(error.code());
-        var problemDetail = ProblemDetail.forStatusAndDetail(status,
-                error.details() != null ? error.details() : error.message());
-        problemDetail.setTitle(error.message());
-        problemDetail.setProperty("code", error.code());
-        return ResponseEntity.status(status).body(problemDetail);
-    }
-
-    private static HttpStatus toHttpStatus(String code) {
-        if (code.equals("VALIDATION_ERROR")) return HttpStatus.BAD_REQUEST;
-        if (code.endsWith("_NOT_FOUND")) return HttpStatus.NOT_FOUND;
-        if (code.endsWith("_CONFLICT")) return HttpStatus.CONFLICT;
-        if (code.endsWith("RULE_VIOLATION")) return HttpStatus.UNPROCESSABLE_CONTENT;
-        return HttpStatus.INTERNAL_SERVER_ERROR;
+    /**
+     * Converts an application error into a response entity with its problem detail.
+     *
+     * @param error the {@link ApplicationError} to convert
+     * @return the {@link ResponseEntity} with the translated {@link ProblemDetail}
+     */
+    public ResponseEntity<ProblemDetail> toErrorResponse(ApplicationError error) {
+        var problemDetail = problemDetailAssembler.toProblemDetailFromApplicationError(error);
+        return ResponseEntity.status(problemDetail.getStatus()).body(problemDetail);
     }
 }

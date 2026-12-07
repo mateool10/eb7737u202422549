@@ -32,9 +32,12 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Charging Sessions", description = "Charging session registration endpoints")
 public class ChargingSessionsController {
     private final ChargingSessionCommandService chargingSessionCommandService;
+    private final ResponseEntityAssembler responseEntityAssembler;
 
-    public ChargingSessionsController(ChargingSessionCommandService chargingSessionCommandService) {
+    public ChargingSessionsController(ChargingSessionCommandService chargingSessionCommandService,
+                                      ResponseEntityAssembler responseEntityAssembler) {
         this.chargingSessionCommandService = chargingSessionCommandService;
+        this.responseEntityAssembler = responseEntityAssembler;
     }
 
     /**
@@ -63,7 +66,7 @@ public class ChargingSessionsController {
     public ResponseEntity<?> registerChargingSession(@Valid @RequestBody CreateChargingSessionResource resource) {
         var registerChargingSessionCommand = RegisterChargingSessionCommandFromResourceAssembler.toCommandFromResource(resource);
         var result = chargingSessionCommandService.handle(registerChargingSessionCommand);
-        return ResponseEntityAssembler.toResponseEntityFromResult(
+        return responseEntityAssembler.toResponseEntityFromResult(
                 result,
                 ChargingSessionResourceFromEntityAssembler::toResourceFromEntity,
                 HttpStatus.CREATED
