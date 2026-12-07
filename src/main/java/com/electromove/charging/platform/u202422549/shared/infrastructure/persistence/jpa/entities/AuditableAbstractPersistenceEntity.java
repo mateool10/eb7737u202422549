@@ -9,6 +9,11 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.util.Date;
 
+/**
+ * Base persistence entity with a generated id and automatic audit dates.
+ *
+ * @author Jorge Mateo León Naupari
+ */
 @Getter
 @MappedSuperclass
 @EntityListeners(AuditingEntityListener.class)

@@ -5,6 +5,11 @@ import org.hibernate.boot.model.naming.PhysicalNamingStrategy;
 import org.hibernate.engine.jdbc.env.spi.JdbcEnvironment;
 import static io.github.encryptorcode.pluralize.Pluralize.pluralize;
 
+/**
+ * Hibernate naming strategy that uses snake_case names and pluralized table names.
+ *
+ * @author Jorge Mateo León Naupari
+ */
 public class SnakeCaseWithPluralizedTablePhysicalNamingStrategy implements PhysicalNamingStrategy {
 
     @Override
