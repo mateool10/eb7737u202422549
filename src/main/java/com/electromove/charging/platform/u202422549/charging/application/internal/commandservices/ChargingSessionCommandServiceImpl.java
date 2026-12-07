@@ -75,7 +75,11 @@ public class ChargingSessionCommandServiceImpl implements ChargingSessionCommand
         if (unit == null) {
             throw new IllegalArgumentException("Energy unit must not be null");
         }
-        return EnergyUnit.valueOf(unit);
+        try {
+            return EnergyUnit.valueOf(unit);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Energy unit must be KWH or WH");
+        }
     }
 
     private Result<ChargingSession, ApplicationError> rollbackWith(ApplicationError error) {

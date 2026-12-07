@@ -12,5 +12,11 @@ import com.electromove.charging.platform.u202422549.shared.application.result.Re
  */
 public interface ChargingSessionCommandService {
 
+    /**
+     * Handles the registration of a charging session.
+     *
+     * @param command the {@link RegisterChargingSessionCommand} command
+     * @return a {@link Result} with the registered session or the error
+     */
     Result<ChargingSession, ApplicationError> handle(RegisterChargingSessionCommand command);
 }
